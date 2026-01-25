@@ -530,7 +530,7 @@ const byYearProjectIndexHTMLStub = `
 
 async function loadPage() {
     try {
-        const querySnapshot = await db.collection("Projects").get();
+    const querySnapshot = await db.collection("Projects").orderBy("order", "asc").get();
         
         const projects = [];
         querySnapshot.forEach((doc) => {
