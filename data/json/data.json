@@ -35,13 +35,13 @@
         "Year 2025": {
             "title": "2025", 
             "prefix": "y2025", 
-            "directoryString": "2025/.../", 
+            "directoryString": "2025/../", 
             "projectClass": "y2025-project"
         },
         "Year 2024": {
             "title": "2024", 
             "prefix": "y2024", 
-            "directoryString": "2024/.../", 
+            "directoryString": "2024/../", 
             "projectClass": "y2024-project"
         }
     },
@@ -115,7 +115,7 @@
             ],
             "hasImage":true,
             "imageURLS":[
-                 "../data/images/xbot-robotics-season-portfolio.png"
+                 "./data/images/xbot-robotics-season-portfolio.png"
                 ],
             "hasGithub": true,
             "github": "https://github.com/jacobArquiza/XBOT-project-showcase",
@@ -170,7 +170,7 @@
             ],
             "hasImage": true,
             "imageURLS":[
-                 "../data/images/auto-labeler.jpeg"
+                 "./data/images/auto-labeler.jpeg"
                 ],
             "hasGithub": false,
             "hasDemo": false
@@ -202,7 +202,7 @@
             ],
             "hasImage":true,
             "imageURLS":[
-                 "../data/images/mandarin-stroke-rder-generator.png"
+                 "./data/images/mandarin-stroke-rder-generator.png"
                 ],
             "hasGithub": true,
             "github": "https://github.com/jacobArquiza/ZHCharacterToStroke",
@@ -237,7 +237,7 @@
             ],
             "hasImage":true,
             "imageURLS":[
-                "../data/images/seattle-homelessness-project.png"
+                "./data/images/seattle-homelessness-project.png"
             ],
             "hasGithub": false,
             "hasDemo": false
@@ -298,9 +298,9 @@
             ],
                         "hasImage":true,
             "imageURLS":[
-                "../data/images/silvers-cafe-01.png",
-                "../data/images/silvers-cafe-02.png",
-                "../data/images/silvers-cafe-03.png"
+                "./data/images/silvers-cafe-01.png",
+                "./data/images/silvers-cafe-02.png",
+                "./data/images/silvers-cafe-03.png"
             ],
             "hasGithub": false,
             "hasDemo": true,
@@ -332,9 +332,9 @@
             ],
             "hasImage":true,
             "imageURLS":[
-                "../data/images/recycle-presentation.png",
-                "../data/images/recycle-figma.jpeg",
-                "../data/images/recycle-study.jpeg"
+                "./data/images/recycle-presentation.png",
+                "./data/images/recycle-figma.jpeg",
+                "./data/images/recycle-study.jpeg"
             ],
             "hasGithub": false,
             "hasDemo": true,

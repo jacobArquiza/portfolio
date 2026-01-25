@@ -1,3 +1,36 @@
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDG5SrzD3mSppMr7wjAUZRf2U8c2xMC-Yc",
+  authDomain: "portfolio-e1a55.firebaseapp.com",
+  projectId: "portfolio-e1a55",
+  storageBucket: "portfolio-e1a55.firebasestorage.app",
+  messagingSenderId: "199287483448",
+  appId: "1:199287483448:web:a8225e0ce8963c62850acd",
+  measurementId: "G-1JSZE5KZ9G"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const analytics = firebase.analytics();
+
+async function loadData() {
+    try
+    {
+        const querySnapshot = await db.collection("Projects").get();
+        querySnapshot.forEach((doc) => {
+            console.log(`${doc.id} =>`, doc.data());
+        });
+    }
+    catch(error)
+    {
+        console.error("Error loading projects: " + error);
+    }
+}
+
+loadData();
+
 function runAnimation(targets, animationName, interval, onEndCallback) {
     let startTime = null;
     let currentItem = 0;
@@ -347,7 +380,7 @@ function showToast(toast) {
 
 async function fetchJSON(filename){
     try {
-        const response = await fetch(`../data/json/${filename}.json`);
+        const response = await fetch(`./data/json/${filename}.json`);
         if (!response.ok) {
             throw new Error('Network response was not ok');
         }
@@ -432,66 +465,127 @@ const byYearProjectIndexHTMLStub = `
     </span>
 `
 
+// async function loadPage() {
+//     const dataJSON = await fetchJSON('data');
+
+//     if (dataJSON && dataJSON.projects && dataJSON.technologyCategories && dataJSON.yearCategories) {       
+//         const projectDisplayDiv = document.querySelector("#project-display");
+//         const byTechnologyProjectIndexSection = document.querySelector("#by-technology");
+//         const byYearProjectIndexSection = document.querySelector("#by-year");
+//         let projectsHTMLStrings = [];
+//         let byTechnologyIndexHTMLStrings = [];
+//         let byYearIndexHTMLStrings = [];
+
+//         dataJSON.projects.forEach((project)=>{
+//             projectsHTMLStrings.push(constructProject(project));
+//         });
+
+//         technologyCategories = dataJSON.technologyCategories
+//         technologyCategoryKeys = Object.keys(technologyCategories);
+        
+//         yearCategories = dataJSON.yearCategories
+//         yearCategoryKeys = Object.keys(yearCategories);
+
+//         let i = 1;
+
+//         technologyCategoryKeys.forEach((key)=>{
+//             byTechnologyIndexHTMLStrings.push(constructIndexItem(technologyCategories[key], i, dataJSON.projects));
+//             i++;
+//         })
+        
+//         yearCategoryKeys.forEach((key)=>{
+//             byYearIndexHTMLStrings.push(constructIndexItem(yearCategories[key], i, dataJSON.projects));
+//             i++;
+//         })
+
+
+//         projectDisplayDiv.innerHTML = projectsDisplayHTMLStub + projectsHTMLStrings.join('');
+//         byTechnologyProjectIndexSection.innerHTML = byTechnologyProjectIndexHTMLStub + byTechnologyIndexHTMLStrings.join('');
+//         byYearProjectIndexSection.innerHTML = byYearProjectIndexHTMLStub + byYearIndexHTMLStrings.join('');
+
+        
+//         setTimeout(() => {
+//             const slideInFromLeftTargets = document.querySelectorAll(".slide-in-from-left-target");
+//             const slideInFromRightTargets = document.querySelectorAll(".project-item");
+//             const slideInFromTopTargets = document.querySelectorAll(".slide-in-from-top-target");
+            
+//             popTargets = document.querySelectorAll(".pop-target");
+//             byTechnologyButton = document.querySelector("#by-technology").querySelector("span");
+//             byYearButton = document.querySelector("#by-year").querySelector("span");
+            
+//             runAnimation(slideInFromLeftTargets, "slide-in-from-left", 100);
+//             runAnimation(slideInFromRightTargets, "slide-in-from-right", 200);
+//             runAnimation(slideInFromTopTargets, "slide-in-from-top", 100);
+//             applyPrefixOnClicks();
+//             linkCarouselItems();
+//             linkModals();
+//             linkAlerts();
+//         }, 0);
+
+//     } 
+//     else{
+//         console.error("Data is missing or invalid.");
+//     }
+// }
+
 async function loadPage() {
-    const dataJSON = await fetchJSON('data');
-
-    if (dataJSON && dataJSON.projects && dataJSON.technologyCategories && dataJSON.yearCategories) {       
-        const projectDisplayDiv = document.querySelector("#project-display");
-        const byTechnologyProjectIndexSection = document.querySelector("#by-technology");
-        const byYearProjectIndexSection = document.querySelector("#by-year");
-        let projectsHTMLStrings = [];
-        let byTechnologyIndexHTMLStrings = [];
-        let byYearIndexHTMLStrings = [];
-
-        dataJSON.projects.forEach((project)=>{
-            projectsHTMLStrings.push(constructProject(project));
+    try {
+        const querySnapshot = await db.collection("Projects").get();
+        
+        const projects = [];
+        querySnapshot.forEach((doc) => {
+            projects.push({ projectID: doc.id, ...doc.data() });
         });
 
-        technologyCategories = dataJSON.technologyCategories
-        technologyCategoryKeys = Object.keys(technologyCategories);
+        const configData = await fetchJSON('data');
         
-        yearCategories = dataJSON.yearCategories
-        yearCategoryKeys = Object.keys(yearCategories);
-
-        let i = 1;
-
-        technologyCategoryKeys.forEach((key)=>{
-            byTechnologyIndexHTMLStrings.push(constructIndexItem(technologyCategories[key], i, dataJSON.projects));
-            i++;
-        })
-        
-        yearCategoryKeys.forEach((key)=>{
-            byYearIndexHTMLStrings.push(constructIndexItem(yearCategories[key], i, dataJSON.projects));
-            i++;
-        })
-
-
-        projectDisplayDiv.innerHTML = projectsDisplayHTMLStub + projectsHTMLStrings.join('');
-        byTechnologyProjectIndexSection.innerHTML = byTechnologyProjectIndexHTMLStub + byTechnologyIndexHTMLStrings.join('');
-        byYearProjectIndexSection.innerHTML = byYearProjectIndexHTMLStub + byYearIndexHTMLStrings.join('');
-
-        
-        setTimeout(() => {
-            const slideInFromLeftTargets = document.querySelectorAll(".slide-in-from-left-target");
-            const slideInFromRightTargets = document.querySelectorAll(".project-item");
-            const slideInFromTopTargets = document.querySelectorAll(".slide-in-from-top-target");
+        if (projects.length > 0 && configData) {       
+            const projectDisplayDiv = document.querySelector("#project-display");
+            const byTechnologyProjectIndexSection = document.querySelector("#by-technology");
+            const byYearProjectIndexSection = document.querySelector("#by-year");
             
-            popTargets = document.querySelectorAll(".pop-target");
-            byTechnologyButton = document.querySelector("#by-technology").querySelector("span");
-            byYearButton = document.querySelector("#by-year").querySelector("span");
-            
-            runAnimation(slideInFromLeftTargets, "slide-in-from-left", 100);
-            runAnimation(slideInFromRightTargets, "slide-in-from-right", 200);
-            runAnimation(slideInFromTopTargets, "slide-in-from-top", 100);
-            applyPrefixOnClicks();
-            linkCarouselItems();
-            linkModals();
-            linkAlerts();
-        }, 0);
+            let projectsHTMLStrings = [];
+            let byTechnologyIndexHTMLStrings = [];
+            let byYearIndexHTMLStrings = [];
 
-    } 
-    else{
-        console.error("Data is missing or invalid.");
+            projects.forEach((project) => {
+                projectsHTMLStrings.push(constructProject(project));
+            });
+
+            const { technologyCategories, yearCategories } = configData;
+            let i = 1;
+
+            Object.keys(technologyCategories).forEach((key) => {
+                byTechnologyIndexHTMLStrings.push(constructIndexItem(technologyCategories[key], i, projects));
+                i++;
+            });
+            
+            Object.keys(yearCategories).forEach((key) => {
+                byYearIndexHTMLStrings.push(constructIndexItem(yearCategories[key], i, projects));
+                i++;
+            });
+
+            projectDisplayDiv.innerHTML = projectsDisplayHTMLStub + projectsHTMLStrings.join('');
+            byTechnologyProjectIndexSection.innerHTML = byTechnologyProjectIndexHTMLStub + byTechnologyIndexHTMLStrings.join('');
+            byYearProjectIndexSection.innerHTML = byYearProjectIndexHTMLStub + byYearIndexHTMLStrings.join('');
+
+            setTimeout(() => {
+                const slideInFromLeftTargets = document.querySelectorAll(".slide-in-from-left-target");
+                const slideInFromRightTargets = document.querySelectorAll(".project-item");
+                const slideInFromTopTargets = document.querySelectorAll(".slide-in-from-top-target");
+                
+                runAnimation(slideInFromLeftTargets, "slide-in-from-left", 100);
+                runAnimation(slideInFromRightTargets, "slide-in-from-right", 200);
+                runAnimation(slideInFromTopTargets, "slide-in-from-top", 100);
+                
+                applyPrefixOnClicks();
+                linkCarouselItems();
+                linkModals();
+                linkAlerts();
+            }, 0);
+        }
+    } catch (error) {
+        console.error("Firebase load failed:", error);
     }
 }
 

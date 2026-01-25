@@ -6,17 +6,20 @@
     <title>Jacob Arquiza Projects</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" type="text/css"/>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body class="flex flex-col items-center overflow-x-hidden">
     <!-- <input type="checkbox" value="dark" class="toggle theme-controller" /> -->
     <div id="graphic-container" class="opacity-[0.5]">
-        <div id="graphic-1" class="absolute h-[25vh] w-full top-0 bg-[url(../data/images/project-graphic-ripple.png)] bg-cover"></div>
-        <div id="graphic-2" class="absolute h-[25vh] w-full top-0 bg-[url(../data/images/project-graphic-ripple.png)] bg-cover"></div>
+        <div id="graphic-1" class="absolute h-[25vh] w-full top-0 bg-[url(./data/images/project-graphic-ripple.png)] bg-cover"></div>
+        <div id="graphic-2" class="absolute h-[25vh] w-full top-0 bg-[url(./data/images/project-graphic-ripple.png)] bg-cover"></div>
     </div>
-   
+    
     <section class="h-[25vh] w-[60%] flex flex-col justify-end items-end">
-        <h1 class="text-7xl font-bold mr-8 slide-in-from-top-target hidden">PROJECTS</h1>
+        <div class="slide-in-from-top-target hidden flex flex-rows items-end">
+            <div class="w-[2vw] h-[2vw] mr-3 mb-2 bg-[url('data:./data/images/linked_in_logo.svg')]"></div>
+            <h1 class="text-7xl font-bold mr-8">PROJECTS</h1>
+        </div>
         <div class="h-0.5 w-full bg-gray-400 slide-in-from-top-target hidden"></div>
     </section>
     <section id="main-window" class="w-[60%] h-[60vh] grid grid-cols-[30%_auto_70%]">
@@ -30,6 +33,9 @@
         </div> 
     </section>
     <div id="toasts" class="flex justify-center w-full h-auto"></div>
-    <script src="../scripts/projects.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics-compat.js"></script>
+    <script src="./scripts/projects.js"></script>
 </body>
 </html>
