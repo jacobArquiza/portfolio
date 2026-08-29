@@ -12,8 +12,31 @@ export type ProjectMedia = {
 
 export type ProjectCategory = {
   id: string;
+
+  /*
+   * Sidebar group name:
+   * "WebApp Development"
+   */
   label: string;
+
+  /*
+   * Sidebar directory:
+   * "webdev"
+   */
   prefix?: string;
+
+  /*
+   * Card badge:
+   * "WebApp Dev"
+   */
+  badgeLabel?: string;
+
+  /*
+   * Filter heading:
+   * "WebDev"
+   */
+  filterLabel?: string;
+
   color?: string;
 };
 

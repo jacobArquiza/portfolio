@@ -16,9 +16,10 @@ type SidebarGroupProps = {
   projects: Project[];
 
   groupFilter: ProjectFilter;
-  isSelected: boolean;
 
-  onFilterChange: (filter: ProjectFilter) => void;
+  onFilterChange: (
+    filter: ProjectFilter
+  ) => void;
 };
 
 export default function SidebarGroup({
@@ -26,41 +27,70 @@ export default function SidebarGroup({
   prefix,
   projects,
   groupFilter,
-  isSelected,
   onFilterChange,
 }: SidebarGroupProps) {
-  const [isOpen, setIsOpen] = useState(true);
+  /*
+   * Every group starts open,
+   * but can still be collapsed.
+   */
+  const [isOpen, setIsOpen] =
+    useState(true);
 
   return (
     <details
-      className="collapse collapse-plus"
+      className="
+        collapse
+        collapse-plus
+        bg-base-100
+      "
       open={isOpen}
       onToggle={(event) => {
-        setIsOpen(event.currentTarget.open);
+        setIsOpen(
+          event.currentTarget.open
+        );
       }}
     >
       <summary
-        className={`
+        className="
           collapse-title
           min-h-0
-          cursor-pointer
           px-0
-          py-2
-          ${isSelected ? "font-bold" : ""}
-        `}
+          font-semibold
+          text-black
+        "
       >
         {label}
       </summary>
 
-      <div className="collapse-content px-0">
-        <div className="space-y-2 pl-2">
+      <div
+        className="
+          collapse-content
+          px-0
+          text-sm
+        "
+      >
+       <div
+        className="
+            ml-2
+            grid
+            grid-cols-[80px_minmax(0,1fr)]
+            items-start
+            gap-3
+
+            lg:grid-cols-[20%_1fr]
+        "
+        >
           {projects.map((project) => (
             <SidebarProjectRow
               key={project.id}
               project={project}
               prefix={prefix}
-              groupFilter={groupFilter}
-              onFilterChange={onFilterChange}
+              groupFilter={
+                groupFilter
+              }
+              onFilterChange={
+                onFilterChange
+              }
             />
           ))}
         </div>

@@ -24,6 +24,43 @@ export default function ProjectBrowser({
       type: "all",
     });
 
+  function handleFilterChange(
+    nextFilter: ProjectFilter
+  ) {
+    /*
+     * Legacy behavior:
+     *
+     * Clicking the currently selected prefix
+     * again returns to All Projects.
+     */
+
+    if (
+      filter.type === "category" &&
+      nextFilter.type === "category" &&
+      filter.id === nextFilter.id
+    ) {
+      setFilter({
+        type: "all",
+      });
+
+      return;
+    }
+
+    if (
+      filter.type === "year" &&
+      nextFilter.type === "year" &&
+      filter.year === nextFilter.year
+    ) {
+      setFilter({
+        type: "all",
+      });
+
+      return;
+    }
+
+    setFilter(nextFilter);
+  }
+
   const filteredProjects = projects.filter(
     (project) => {
       if (filter.type === "all") {
@@ -51,7 +88,7 @@ export default function ProjectBrowser({
       projectCategories.find(
         (category) =>
           category.id === filter.id
-      )?.label ?? "";
+      )?.filterLabel ?? "";
   }
 
   if (filter.type === "year") {
@@ -59,37 +96,69 @@ export default function ProjectBrowser({
   }
 
   return (
-    <section
-      className="
-        grid
-        min-h-[60vh]
-        w-[90%]
-        grid-cols-[28%_1px_minmax(0,1fr)]
-      "
+   <section
+        id="main-window"
+        className="
+            grid
+            min-h-[60vh]
+
+            w-[94%]
+            grid-cols-[30%_auto_70%]
+
+            md:w-[88%]
+            lg:w-[74%]
+            xl:w-[66%]
+            2xl:w-[60%]
+        "
     >
+      {/* LEFT INDEX */}
       <ProjectSidebar
         projects={projects}
         filter={filter}
-        onFilterChange={setFilter}
+        onFilterChange={handleFilterChange}
       />
 
-      <div className="bg-gray-400" />
+      {/* DIVIDER */}
+      <div className="hidden h-auto w-0.5 bg-gray-400 lg:block" />
 
-      <div className="min-w-0 px-8">
-        <h1 className="mb-10 text-right text-5xl font-bold">
-          {filterLabel} Projects
-        </h1>
+      {/* PROJECT DISPLAY */}
+      <div
+        id="project-display"
+        className="
+            mt-3
+            flex
+            min-w-0
+            flex-col
+            pl-6
+        "
+        >
+        <div
+          className="
+            mb-8
+            mr-8
+            flex
+            justify-end
+            space-x-4
+          "
+        >
 
-        <div className="space-y-14">
-          {filteredProjects.map(
-            (project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-              />
-            )
-          )}
+        <div className="mb-8 flex justify-end space-x-3 lg:mr-8 lg:space-x-4">
+            <h1 className="text-4xl font-bold lg:text-5xl">
+                {filterLabel}
+            </h1>
+
+            <h1 className="text-4xl font-bold lg:text-5xl">
+                Projects
+            </h1>
         </div>
+        </div>
+
+        {filteredProjects.map((project) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+          />
+        ))}
       </div>
     </section>
   );

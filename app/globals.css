@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @source not "../legacy";
 
 @plugin "daisyui" {
@@ -15,4 +16,68 @@ html {
 
 body {
   margin: 0;
+}
+
+
+/* ======================================== */
+/* HEADER BACKGROUND */
+/* ======================================== */
+
+@keyframes ripple-scroll {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: 100%;
+  }
+}
+
+.project-ripple {
+  background-image: url("/images/project-graphic-ripple.png");
+
+  /* Preserve the image's aspect ratio */
+  background-size: auto 25vh;
+  background-repeat: repeat-x;
+  background-position: 0 top;
+
+  animation: ripple-scroll 40s linear infinite;
+}
+
+#graphic-1 {
+  animation:
+    slide-across-screen-1
+    40s
+    linear
+    infinite;
+}
+
+#graphic-2 {
+  animation:
+    slide-across-screen-2
+    40s
+    linear
+    infinite;
+}
+
+
+/* ======================================== */
+/* PROJECT IMAGES */
+/* ======================================== */
+
+.project-image-preview {
+  transition: transform 0.5s ease-in-out;
+}
+
+.project-image-preview:hover {
+  transform: scale(1.05);
+}
+
+
+/* ======================================== */
+/* PROJECT ANCHORS */
+/* ======================================== */
+
+.card-title {
+  scroll-margin-top: 5vh;
 }

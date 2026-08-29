@@ -6,9 +6,12 @@ import type {
 type SidebarProjectRowProps = {
   project: Project;
   prefix: string;
+
   groupFilter: ProjectFilter;
 
-  onFilterChange: (filter: ProjectFilter) => void;
+  onFilterChange: (
+    filter: ProjectFilter
+  ) => void;
 };
 
 export default function SidebarProjectRow({
@@ -29,38 +32,41 @@ export default function SidebarProjectRow({
   }
 
   return (
-    <div className="grid grid-cols-[70px_1fr] gap-3">
-      {/* Prefix filters the entire group */}
+    <>
+      {/* DIRECTORY PREFIX */}
       <button
         onClick={() => onFilterChange(groupFilter)}
         className="
-          cursor-pointer
-          text-left
-          text-sm
-          font-semibold
-          underline
-          transition-colors
-          hover:text-gray-500
+            self-start
+            cursor-pointer
+            text-left
+            text-sm
+            font-semibold
+            leading-snug
+            transition-colors
+            hover:text-gray-500
         "
-      >
+        >
         {prefix}/
-      </button>
+        </button>
 
-      {/* Project name filters, then scrolls to project */}
+      {/* PROJECT LINK */}
       <button
         onClick={() => {
-          onFilterChange(groupFilter);
-          scrollToProject();
+            onFilterChange(groupFilter);
+            scrollToProject();
         }}
         className="
-          cursor-pointer
-          text-left
-          text-sm
-          hover:underline
+            self-start
+            cursor-pointer
+            text-left
+            text-sm
+            leading-snug
+            underline
         "
-      >
+        >
         {project.name}
-      </button>
-    </div>
+    </button>
+    </>
   );
 }
